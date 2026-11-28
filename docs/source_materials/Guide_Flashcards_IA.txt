@@ -1,0 +1,437 @@
+TURBO CERVEAU IA                                                           BONUS 2 · ÉDITION 2026
+
+
+
+
+RETIENS
+POUR TOUJOURS.
+Flashcards IA — Guide Express
+Le comparatif complet des meilleurs outils IA
+gratuits pour créer tes flashcards en 2 minutes.
+
+
+
+CE QUE TU OBTIENS :
+ ✓ La science de la courbe de l'oubli, expliquée simplement
+ ✓ 10 outils IA de flashcards comparés — gratuits ou sans carte bancaire
+ ✓ Comment choisir le bon outil selon ton besoin exact
+ ✓ Générer 30 flashcards depuis ton cours en 2 minutes
+ ✓ Le planning de répétition espacée qui marche vraiment
+ ✓ 10 prompts prêts à copier-coller pour créer tes cartes
+
+
+
+
+BONUS INCLUS DANS TON PACK TURBO CERVEAU IA
+En complément de SOCRA — le Tuteur IA Universel.
+TURBO CERVEAU IA   · Bonus 2 — Guide Flashcards IA                     FLASHCARDS
+
+
+
+
+ SOMMAIRE
+ Guide express — la mémoire à long terme, sans effort
+
+
+                LA SCIENCE
+   I            Pourquoi tu oublies — la courbe d'Ebbinghaus               03
+
+                LE COMPARATIF
+   II           10 outils IA de flashcards, testés et classés              05
+
+                LEQUEL CHOISIR
+   III          Le bon outil selon ta situation exacte                     13
+
+                GÉNÉRATION MANUELLE
+   IV           Créer des flashcards avec ChatGPT ou Claude                15
+
+                10 PROMPTS PRÊTS
+   V            À copier-coller pour créer tes cartes                      17
+
+
+
+
+ “       Ce n'est pas la répétition qui fait retenir. C'est la répétition au bon
+         moment.
+         — PRINCIPE DE BASE DE CE BONUS
+
+
+
+
+02 turbocerveauia.com                                                       © 2026
+TURBO CERVEAU IA     · Bonus 2 — Guide Flashcards IA                                                   FLASHCARDS
+
+
+
+
+                                             LA SCIENCE
+
+
+
+
+ I
+                                             Pourquoi tu oublies
+                                             La courbe de l'oubli d'Ebbinghaus, découverte en 1885 — et toujours
+                                             vraie aujourd'hui.
+
+
+
+
+ Sans révision, tu oublies environ 50% de ce que tu as appris en 24 heures, et jusqu'à 90%
+ en une semaine. Ce n'est pas un manque de mémoire — c'est le fonctionnement normal
+ du cerveau.
+
+ La solution découverte par Hermann Ebbinghaus en 1885, et confirmée depuis par des centaines d'études :
+ réviser une information juste avant de l'oublier la fait remonter en mémoire plus fortement à chaque fois.
+ C'est la répétition espacée — la base scientifique de tous les outils présentés dans ce guide.
+
+
+    RECHERCHE
+
+    Réviser 5 fois en 1 semaine (au bon moment) retient mieux qu'étudier 5 heures d'affilée la veille d'un
+    examen. C'est le principe qui fait la force des flashcards.
+
+
+
+      FSRS — L'ALGORITHME QUI A REMPLACÉ L'ANCIEN SYSTÈME
+
+ La plupart des outils récents utilisent désormais un algorithme appelé FSRS (Free Spaced Repetition
+ Scheduler), plus précis que l'ancien système SM-2 utilisé historiquement par Anki. FSRS prédit, carte par
+ carte, le moment optimal de révision à partir de ton historique de réponses — tu retiens davantage en
+ révisant moins souvent, mais toujours au bon moment. Presque tous les outils comparés dans ce guide
+ l'utilisent aujourd'hui.
+
+
+
+
+03 turbocerveauia.com                                                                                        © 2026
+TURBO CERVEAU IA   · Bonus 2 — Guide Flashcards IA                                                      FLASHCARDS
+
+
+
+
+                                           LE COMPARATIF
+
+
+
+
+ II
+                                           10 outils IA testés
+                                           Chaque outil transforme automatiquement un cours, un PDF ou une
+                                           vidéo en flashcards prêtes à réviser — voici comment chacun fonctionne.
+
+
+
+
+ Tous les outils ci-dessous ont un vrai palier gratuit ou un essai sans carte bancaire, testés et vérifiés. Les
+ limites précises (nombre de générations, pages par PDF) évoluent souvent — considère les chiffres donnés
+ comme un ordre de grandeur au moment de la rédaction de ce guide.
+
+
+ 1 · Anki + AnkiDecks — le duo gratuit le plus puissant
+ Anki est la référence mondiale de la répétition espacée depuis 20 ans : gratuit et open-source sur PC et
+ Android (l'app iOS coûte 25$ une fois), utilisé massivement par les étudiants en médecine. Sa limite
+ historique : aucune IA native, il faut créer chaque carte à la main. AnkiDecks comble ce manque
+ gratuitement — uploade un PDF, un PowerPoint, un Word ou même un lien YouTube, et il génère
+ automatiquement les cartes (y compris les cartes à occlusion d'image pour l'anatomie ou les cartes en
+ cloze), exportables directement vers Anki.
+
+    EXEMPLE
+
+    Cas d'usage : un étudiant en médecine uploade ses diapositives d'anatomie sur AnkiDecks, obtient des
+    cartes à occlusion d'image en quelques secondes, puis les étudie dans Anki avec l'algorithme FSRS le
+    plus abouti du marché.
+
+
+
+ 2 · Quizlet — la plus grande bibliothèque existante
+ Quizlet reste la plateforme la plus connue au monde, avec des millions de decks déjà créés par d'autres
+ étudiants sur presque tous les sujets imaginables. Sa fonctionnalité IA (Q-Chat) et la génération automatique
+ de cartes sont cependant réservées à l'abonnement payant (Quizlet Plus).
+
+    EXEMPLE
+
+    Cas d'usage : avant de créer tes propres cartes, cherche si un deck existe déjà sur Quizlet pour ton sujet
+    précis — souvent le travail a déjà été fait par un autre étudiant.
+
+
+
+ 3 · Knowt — l'alternative 100% gratuite à Quizlet
+ Knowt offre l'équivalent des fonctions payantes de Quizlet, gratuitement : génération IA de flashcards depuis
+ un PDF, tes notes ou une vidéo, répétition espacée illimitée, tests illimités. C'est le choix le plus direct si tu
+ veux toutes les fonctionnalités sans jamais payer.
+
+
+
+
+04 turbocerveauia.com                                                                                         © 2026
+TURBO CERVEAU IA   · Bonus 2 — Guide Flashcards IA                                                    FLASHCARDS
+
+
+
+
+    EXEMPLE
+
+    Cas d'usage : tu as un cours de 40 pages à réviser ce soir — uploade-le sur Knowt, obtiens 35 à 50
+    flashcards en 90 secondes, sans compte payant.
+
+
+
+ 4 · RemNote — notes et flashcards en un seul outil
+ RemNote combine la prise de notes classique avec la génération automatique de flashcards à partir de ce
+ que tu écris. Idéal si tu prends déjà tes notes de cours sur ordinateur : chaque définition ou concept peut
+ devenir une carte de révision sans étape supplémentaire.
+
+    EXEMPLE
+
+    Cas d'usage : pendant un cours magistral, tu prends tes notes directement dans RemNote — à la fin du
+    cours, une bonne partie de tes flashcards de révision existe déjà automatiquement.
+
+
+
+
+ 5 · Brainscape — pour les examens à fort enjeu
+ Brainscape mise sur des decks experts déjà construits pour des examens standardisés (concours,
+ certifications professionnelles) plutôt que sur la génération IA pure. Sa répétition par niveau de confiance (tu
+ notes toi-même de 1 à 5 à quel point tu maîtrises chaque carte) est simple et redoutablement efficace.
+
+    EXEMPLE
+
+    Cas d'usage : tu prépares un concours national avec un programme officiel bien défini — cherche
+    d'abord si Brainscape propose déjà un deck expert pour ce concours précis.
+
+
+
+
+05 turbocerveauia.com                                                                                       © 2026
+TURBO CERVEAU IA   · Bonus 2 — Guide Flashcards IA                                                  FLASHCARDS
+
+
+
+
+ 6 · StudyFetch (Spark.E) — le plus polyvalent
+ StudyFetch génère des flashcards dans plusieurs formats différents à partir d'un seul document :
+ question-réponse classique, choix multiples, texte à trous, ou même version audio. Tu peux mélanger les
+ formats dans un même deck pour ne pas t'ennuyer en révisant toujours de la même façon.
+
+    EXEMPLE
+
+    Cas d'usage : tu révises pendant un trajet en voiture ou en taxi-brousse — génère la version audio de
+    tes flashcards et écoute-les sans avoir besoin de regarder l'écran.
+
+
+
+ 7 · Quizgecko — simple, rapide, exportable
+ Quizgecko accepte PDF, PowerPoint, notes collées ou lien YouTube, et utilise le même type d'algorithme de
+ répétition espacée que les outils de référence pour la préparation aux examens de médecine. Application
+ mobile disponible, export possible vers Anki à tout moment.
+
+    EXEMPLE
+
+    Cas d'usage : tu veux tester rapidement si un cours se prête bien aux flashcards avant de t'investir dans
+    un outil plus complexe — Quizgecko donne un résultat exploitable en moins d'une minute.
+
+
+
+
+ 8 · NoteGPT — zéro friction, aucun compte requis
+ NoteGPT (AI Flashcard Maker) va au plus simple : colle ton contenu ou uploade un fichier — texte, image,
+ PDF, PowerPoint, Word, vidéo ou audio — et les flashcards apparaissent, sans même créer de compte. Le
+ choix le plus rapide pour un premier essai sans engagement.
+
+    EXEMPLE
+
+    Cas d'usage : tu veux montrer à un ami ou à ton enfant ce qu'est une flashcard générée par IA, en 30
+    secondes, sans inscription ni justification.
+
+
+
+ 9 · Scholarly — spécialiste du PDF, sans filigrane
+ Scholarly se concentre sur la transformation de PDF en flashcards éditables, sans filigrane ni deck verrouillé
+ au milieu de la révision — les cartes générées gratuitement restent pleinement utilisables. La limite gratuite
+ porte sur le nombre de PDF traités et le nombre de pages par document, pas sur la qualité du résultat.
+
+    EXEMPLE
+
+    Cas d'usage : un chapitre de manuel scanné en PDF devient un deck complet, exportable vers Anki ou
+    Quizlet, sans jamais tomber sur une carte bloquée par un paiement.
+
+
+
+ 10 · MintDeck — le meilleur pour les langues
+ MintDeck ajoute une fonctionnalité rare et utile : la lecture audio des cartes générées, disponible hors-ligne
+ en français, anglais, espagnol, portugais et coréen. Particulièrement adapté pour la mémorisation de
+
+
+
+06 turbocerveauia.com                                                                                      © 2026
+TURBO CERVEAU IA   · Bonus 2 — Guide Flashcards IA                                                   FLASHCARDS
+
+
+
+
+ vocabulaire dans une langue étrangère, où entendre la bonne prononciation compte autant que lire le mot.
+
+    EXEMPLE
+
+    Cas d'usage : tu apprends l'anglais professionnel pour un entretien — génère tes flashcards de
+    vocabulaire, active l'audio, et corrige ta prononciation en écoutant chaque carte.
+
+
+
+
+07 turbocerveauia.com                                                                                     © 2026
+TURBO CERVEAU IA   · Bonus 2 — Guide Flashcards IA                                                       FLASHCARDS
+
+
+
+
+                                           LEQUEL CHOISIR
+
+
+
+
+ III                                       Le bon outil pour ta situation
+                                           Pas besoin de tous les tester — voici un tableau de décision rapide.
+
+
+
+
+       Ta situation                     Outil recommandé         Pourquoi
+
+       Débuter sans rien installer      NoteGPT                  Aucun compte requis, résultat en secondes
+
+       Réviser un cours de A à Z        Knowt ou Quizgecko       Gratuit, rapide, complet
+
+       Envie du meilleur algorithme     Anki + AnkiDecks         FSRS le plus abouti, gratuit à vie
+
+       PDF scanné ou manuel             Scholarly                Spécialiste du PDF, sans filigrane
+       papier
+
+       Notes de cours déjà tapées       RemNote                  Flashcards générées depuis tes notes
+
+       Concours ou certification        Brainscape               Decks experts déjà prêts
+       connue
+
+       Réviser en écoutant (trajet)     StudyFetch ou            Génération de cartes en version audio
+                                        MintDeck
+
+       Apprendre une langue             MintDeck                 Audio multilingue intégré
+
+       Un deck existe peut-être         Quizlet                  La plus grande bibliothèque partagée
+       déjà
+
+
+    ATTENTION
+
+    Astuce : commence toujours par le gratuit sans carte bancaire. Aucun de ces outils ne demande de
+    moyen de paiement pour son palier de base — méfie-toi si un site te le réclame pour un simple essai.
+
+
+
+
+08 turbocerveauia.com                                                                                         © 2026
+TURBO CERVEAU IA   · Bonus 2 — Guide Flashcards IA                                                          FLASHCARDS
+
+
+
+
+                                           GÉNÉRATION MANUELLE
+
+
+
+
+ IV
+                                           Avec ChatGPT ou Claude
+                                           Si tu préfères tout faire depuis l'IA que tu utilises déjà, sans nouvel outil à
+                                           apprendre.
+
+
+
+
+ 01           ÉTAPE
+
+              Copie ton cours
+              Sélectionne le texte de ton cours ou de tes notes — même quelques pages suffisent.
+
+
+
+ 02           ÉTAPE
+
+              Colle-le dans ChatGPT ou Claude
+              Utilise un des 10 prompts du Chapitre V pour transformer ce texte en flashcards structurées.
+
+
+
+ 03           ÉTAPE
+
+              Copie le résultat dans Anki
+              Anki accepte l'import de texte au format « question;réponse », une ligne par carte.
+
+
+
+ 04           ÉTAPE
+
+              Programme tes premières révisions
+              Anki calcule automatiquement quand te reproposer chaque carte, selon tes réponses.
+
+
+
+ 05           ÉTAPE
+
+              Révise 10-15 minutes par jour
+              La régularité compte plus que la durée — mieux vaut 10 minutes chaque jour qu'une heure une fois
+
+
+
+
+09 turbocerveauia.com                                                                                              © 2026
+TURBO CERVEAU IA   · Bonus 2 — Guide Flashcards IA                                                   FLASHCARDS
+
+
+
+
+                                           10 PROMPTS PRÊTS
+
+
+
+
+ V
+                                           À copier-coller
+                                           Pour transformer n'importe quel cours en flashcards en quelques
+                                           secondes, avec l'IA que tu utilises déjà.
+
+
+
+
+ 1. Transforme ce cours en 20 flashcards au format question;réponse.
+
+ 2. Crée 15 flashcards sur les définitions clés de ce document.
+
+ 3. Génère des flashcards de difficulté croissante sur [sujet].
+
+ 4. Transforme ces dates et chiffres en flashcards de mémorisation.
+
+ 5. Crée des flashcards qui comparent [concept A] et [concept B].
+
+ 6. Génère 10 flashcards au format question ouverte, sans QCM.
+
+ 7. Transforme ce vocabulaire de langue en flashcards recto-verso.
+
+ 8. Crée des flashcards à partir des erreurs fréquentes sur ce sujet.
+
+ 9. Génère des flashcards de type "vrai ou faux" avec justification.
+
+ 10. Transforme cette liste de formules en flashcards avec exemple d'application.
+
+
+    PRINCIPE
+
+    Combine avec SOCRA (Livre 1) : utilise le mode Examinateur Actif de SOCRA pour t'entraîner sur les
+    notions difficiles, puis crée des flashcards seulement sur ce qui reste fragile — pas sur tout le cours.
+
+
+
+
+10 turbocerveauia.com                                                                                        © 2026
+

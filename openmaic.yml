@@ -1,0 +1,27 @@
+# OpenMAIC v1.5.0 — Docker Compose, génération textuelle via Ollama local.
+# Slots validés dans le schéma/documentation officielle du tag v1.5.0.
+providers:
+  local:
+    preset: openai-compatible
+    baseUrl: http://ollama:11434/v1
+    models: [qwen3:8b]
+
+slots:
+  llm: local:qwen3:8b
+  classroom: local:qwen3:8b
+  course.outline: local:qwen3:8b
+  course.research: null
+  course.content: local:qwen3:8b
+  agent:
+    model: local:qwen3:8b
+    api: openai-completions
+  webSearch: null
+  webFetch: null
+  image: null
+  tts: null
+  video: null
+  asr: null
+  document: null
+
+allowUserKeys: false
+lock: all

@@ -1,0 +1,97 @@
+MÉMO DE DÉPLOIEMENT D'UN NOUVEAU SITE
+1. Objet du mémo
+Le déploiement d'un nouveau site consiste à installer les dépendances (services) et les applications dont ce site a besoin. Nous faisons principalement allusion ici à SIGEC, SANEC, ALFRESCO et CIVIL_STATUS_SIGN.
+Les étapes à suivre sont les suivantes :
+l'ajout de l'hôte dans Ansible ;
+la copie des images sur l'hôte, si besoin ;
+le lancement des pipelines sur Jenkins.
+2. Ajout de l'hôte dans Ansible
+2.1 Prérequis
+Avant toute chose, il est important de disposer des éléments suivants concernant la VM du site :
+Tableau 1 : Informations à réunir sur la VM du site avant le déploiement
+Cela implique que la VM doit au préalable être créée et posséder au moins un client WireGuard actif, de préférence lancé au démarrage de la VM, afin que l'on puisse poursuivre les opérations.
+2.2 Connexion à la VM Ansible
+Une fois ces informations réunies, on se connecte à la VM Ansible :
+ssh bunec@ansible.etativil.cm
+On se déplace ensuite dans le répertoire des playbooks :
+cd ~/deploy-site
+2.3 Création du fichier des variables de l'hôte
+À ce niveau, il est important de donner à l'hôte un nom définitif : ce nom sera son identifiant dans Ansible et sera réutilisé plus tard. Prenons pour exemple le nom cug pour Communauté urbaine de Garoua.
+On copie le fichier d'exemple, qui contient le format d'un hôte, puis on l'ouvre pour le modifier :
+cp host_vars_example/site.yml host_vars/cug.yml
+nano host_vars/cug.yml
+À l'ouverture du fichier, on retrouve les variables à remplir présentées à la figure 1.
+Figure 1 : Contenu du fichier des variables de l'hôte (host_vars/cug.yml)
+Comme on peut le voir, les prérequis sont directement utilisés dans le fichier pour établir la connexion avec la VM. Les variables à renseigner sont décrites dans le tableau 2.
+Tableau 2 : Variables à renseigner dans le fichier de l'hôte
+2.4 Ajout de l'hôte dans l'inventaire
+Pour ajouter l'hôte cug dans l'inventaire, il suffit d'ouvrir le fichier correspondant avec la commande suivante, puis d'ajouter l'hôte comme sur la figure 2 :
+nano inventory/hosts.yml
+Figure 2 : Déclaration de l'hôte dans l'inventaire (inventory/hosts.yml)
+Il y a probablement déjà des hôtes dans ce fichier. Pour en ajouter un, on se place au même niveau d'indentation et on renseigne d'abord, en commentaire, le code CEC du site, puis le nom unique du site suivi de deux-points. Cela indique à Ansible qu'il doit aller lire le fichier de variables de l'hôte.
+2.5 Test de connexion
+Il faut ensuite effectuer un test de connexion pour s'assurer qu'Ansible a bien accès à l'hôte :
+ansible -m ping cug
+La réponse doit être un succès (SUCCESS). Dans le cas contraire, il faudra probablement résoudre des conflits SSH liés à l'IP de l'hôte sur la VM Ansible elle-même. Si le problème ne se situe pas à ce niveau, il faudra déboguer la configuration de la VM distante pour en identifier l'origine.
+3. Copie des images Docker sur l'hôte
+Si on dispose sur place des images Docker utiles à SIGEC, il est préférable de les copier dans le répertoire suivant de l'utilisateur de la VM du site, avant de lancer le pipeline :
+~/services/docker-images
+Ces images doivent respecter la nomenclature utilisée par la VM Ansible. En général, les images fournies sur place ont déjà la bonne nomenclature.
+4. Lancement des pipelines Jenkins
+Pour déployer SIGEC, SANEC et les autres services et applications, des pipelines Jenkins sont mis à la disposition de l'équipe DevOps. S'appuyant sur la VM Ansible, ils gèrent l'installation, les copies et la configuration de ces services et applications.
+L'utilisateur doit donc disposer d'un compte Jenkins pour avoir accès aux pipelines qui lui sont affectés.
+4.1 Connexion à Jenkins
+La première étape consiste à se connecter à Jenkins avec ses identifiants, comme le montre la figure 3.
+Figure 3 : Page de connexion à Jenkins
+4.2 Choix du pipeline
+Après s'être connecté, on se retrouve devant la liste des pipelines, avec les boutons de lancement prêts à l'emploi (figure 4). Les principaux pipelines sont présentés dans le tableau 3.
+Figure 4 : Liste des pipelines disponibles dans Jenkins
+Tableau 3 : Pipelines Jenkins de déploiement
+4.3 Lancement du pipeline SIGEC
+Dans notre cas, on se concentre sur le pipeline de SIGEC, qui est la première application à installer. Pour lancer le pipeline, il suffit de cliquer sur le bouton Start (figure 5).
+Figure 5 : Bouton de lancement du pipeline SIGEC
+Jenkins redirige alors vers la page des paramètres à renseigner (figure 6). Certains ont des valeurs par défaut, d'autres non.
+Figure 6 : Page des paramètres du pipeline SIGEC
+4.4 Paramètres du pipeline
+Les paramètres du pipeline sont décrits dans le tableau 4.
+Tableau 4 : Paramètres du pipeline de déploiement
+Ainsi, lors d'un premier déploiement, toutes les options doivent être cochées. Il suffit ensuite de cliquer sur le bouton Build (figure 7).
+Figure 7 : Paramètres cochés pour un premier déploiement et bouton Build
+
+[TABLE 1]
+/  / REPUBLIQUE DU CAMEROUN / Paix – Travail – Patrie / ……………. / BUREAU NATIONAL DE L’ETAT CIVIL / ………… / DIRECTION GENERALE / ………… / DIVISION DES SYSTEMES D’INFORMATION / | / | /  / REPUBLIC OF CAMEROON / Peace – Work – Fatherland / ………… / NATIONAL CIVIL STATUS REGISTRATION OFFICE / …………. / GENERAL DIRECTORATE / ………… / DEPARTMENT OF INFORMATION SYSTEMS /
+
+[TABLE 2]
+Élément | Description
+Code du CEC | Code du centre d'état civil du site
+Nom d'utilisateur (username) | Utilisateur de la VM du site
+Mot de passe (password) | Mot de passe de cet utilisateur
+Mot de passe sudo | Nécessaire à l'élévation des droits pour certaines actions
+Adresse IP VPN | Adresse IP de la VM sur le VPN sécurisé
+Nom complet du site | Par exemple : Communauté urbaine de Garoua
+
+[TABLE 3]
+Variable | Valeur à renseigner
+ansible_host | Adresse IP VPN de la VM du site
+ansible_user | Nom d'utilisateur à utiliser sur la VM
+ansible_password | Mot de passe de cet utilisateur
+ansible_become_password | Mot de passe sudo pour l'élévation des droits
+site_name | Nom complet du site, par exemple Communauté urbaine de Garoua
+code_cec | Code du CEC
+site_domain_name | Nom de domaine du site
+system_type | À modifier lorsque le site utilise un Raspberry Pi ou un ordinateur de bureau standard au lieu d'une VM
+
+[TABLE 4]
+Pipeline | Application déployée
+ANSIBLE_SIGEC_LIMIT_ANY_MANUAL | SIGEC
+ANSIBLE_SANEC_LIMIT_ANY_MANUAL | SANEC
+ANSIBLE_ALFRESCO_LIMIT_ANY_MANUAL | Alfresco
+ANSIBLE_CIVIL_STATUS_SIGN_LIMIT_ANY_MANUAL | Application de signature (CIVIL_STATUS_SIGN)
+
+[TABLE 5]
+Paramètre | Rôle
+LIMIT_HOSTS | Hôte Ansible ou groupe d'hôtes ciblé. Ici, on renseignera cug
+ENVIRONNEMENT | Environnement cible. Lorsque la production (prod) est choisie, une validation du déploiement est demandée
+PLAY_WITH_SERVICES | Effectue la vérification complète des dépendances
+RESTART_DOCKER | Redémarre Docker globalement
+SKIP_CONFIG_UPDATE | Ne modifie pas les configurations si leurs fichiers existent déjà

@@ -1,0 +1,6 @@
+# Ne jamais partager les secrets locaux
+**/.env.local
+**/.env
+**/openmaic.yml
+**/node_modules/
+**/.next/

@@ -1,0 +1,28 @@
+# OpenMAIC v1.5.0 — Windows natif, génération textuelle avec Ollama local.
+# Slots validés dans le schéma/documentation officielle du tag v1.5.0.
+providers:
+  local:
+    preset: openai-compatible
+    baseUrl: ${OLLAMA_BASE_URL}
+    models: [qwen3:8b]
+
+slots:
+  llm: local:qwen3:8b
+  classroom: local:qwen3:8b
+  course.outline: local:qwen3:8b
+  course.research: null
+  course.content: local:qwen3:8b
+  agent:
+    model: local:qwen3:8b
+    api: openai-completions
+  webSearch: null
+  webFetch: null
+  image: null
+  tts: null
+  video: null
+  asr: null
+  document: null
+
+# Lock all slots : aucune activation d'un service cloud depuis l'interface.
+allowUserKeys: false
+lock: all

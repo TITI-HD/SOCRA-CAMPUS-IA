@@ -1,0 +1,310 @@
+TURBO CERVEAU IA                                               LISEZ-MOI D'ABORD
+
+
+
+
+BIENVENUE
+DANS TON PACK.
+Le Tuteur IA Universel — Guide de démarrage
+5 minutes de lecture pour comprendre ce que
+tu viens de recevoir, et par où commencer.
+
+
+
+CE QUE TU OBTIENS :
+ ✓ Ce que contient exactement ton pack
+ ✓ Le rôle précis de chaque document
+ ✓ Pourquoi cette combinaison n'est pas un hasard
+ ✓ Dans quel ordre tout utiliser
+ ✓ Le lien vidéo pour installer ton méta-prompt en 2 minutes
+
+
+
+
+MERCI DE TA CONFIANCE
+Toute l'équipe Turbo Cerveau IA est ravie de t'accompagner.
+TURBO CERVEAU IA   · Lisez-moi — Guide de démarrage                                                  DÉMARRAGE
+
+
+
+
+ MERCI, ET BIENVENUE.
+ Tu viens de faire un choix que peu de gens font vraiment.
+
+
+ La plupart des gens continuent d'apprendre comme on leur a toujours dit de le faire —
+ relire, surligner, espérer. Toi, tu viens de choisir une autre voie : un système construit sur
+ la science, pensé pour que tu retiennes vraiment, pas juste pour un soir.
+
+ Ce document est la toute première chose à lire. Il t'explique en quelques pages ce que contient exactement
+ ton pack, pourquoi chaque élément y figure, et surtout — dans quel ordre t'en servir pour ne perdre aucun
+ temps entre l'achat et ta première vraie session d'apprentissage.
+
+
+    PRINCIPE
+
+    Prends 5 minutes pour lire ce guide avant d'ouvrir quoi que ce soit d'autre. Ces 5 minutes t'en feront
+    gagner des dizaines par la suite.
+
+
+
+
+02 turbocerveauia.com                                                                                        © 2026
+TURBO CERVEAU IA    · Lisez-moi — Guide de démarrage                                                             DÉMARRAGE
+
+
+
+
+     CE QUE CONTIENT EXACTEMENT TON PACK
+
+ Ton pack Le Tuteur IA Universel se compose de quatre éléments, chacun avec un rôle précis et
+ complémentaire. Voici le détail.
+
+
+    Élément                   Ce que c'est                                      Son rôle
+
+    ■ Livre 1 — SOCRA         Le livre principal (PDF). Explique en             Comprendre le système avant de
+                              profondeur qui est SOCRA, comment il pense,       l'utiliser
+                              ses 9 modes, ses 22 méthodes scientifiques.
+
+    ■ Métaprompt              Un fichier texte (.txt). Le texte exact à         Le cœur technique — sans lui, rien ne
+    SOCRA V3                  copier-coller dans ton IA préférée pour           fonctionne
+                              l'activer.
+
+    ■ Vidéo —                 Un fichier vidéo inclus dans ton pack. Montre     Voir la manipulation plutôt que la lire
+    Installation              à l'écran comment copier et coller le
+                              Métaprompt.
+
+    ■ Bonus 1 —               Guide PDF. Explique comment transformer un        Préparer et digérer une source avant
+    NotebookLM                cours ou un document en résumé, podcast et        de la donner à SOCRA
+                              quiz automatiques.
+
+    ■ Bonus 2 —               Guide PDF. Comparatif de 10 outils IA gratuits    Ancrer durablement ce que SOCRA
+    Flashcards IA             pour créer des flashcards de révision.            t'a fait comprendre
+
+    ■ Bonus 3 —               Un accès à l'application (pas un fichier), plus   Pratiquer en groupe, même quand tu
+    Immersavoir               une plateforme en ligne. Ta salle de classe IA    es seul
+                              avec professeur et camarades virtuels.
+
+                              Un fichier vidéo inclus dans ton pack. Montre     Comprendre la plateforme avant de t'y
+                              à l'écran comment fonctionne la plateforme        lancer
+                              Immersavoir.
+
+
+     VÉRIFIE QUE TU AS BIEN REÇU CES FICHIERS
+
+ ■ Lisez-moi.pdf — ce document que tu es en train de lire
+
+ ■ Livre1_SOCRA_Tuteur_IA_Universel.pdf — le livre principal
+
+ ■ Metaprompt_SOCRA_V3.txt — le fichier texte à copier-coller (fait bien partie des fichiers livrés, ce n'est
+ pas un oubli si tu ne le vois qu'en .txt et non en PDF)
+
+ ■ Une vidéo d'installation du Métaprompt — un vrai fichier vidéo inclus dans ton pack, pas un lien externe
+
+ ■ Bonus1_Guide_NotebookLM.pdf
+
+ ■ Bonus2_Guide_Flashcards_IA.pdf
+
+ ■ Une vidéo de présentation d'Immersavoir — également un fichier vidéo inclus dans ton pack
+
+ ■ Le lien d'accès à la plateforme Immersavoir (voir page suivante) — celui-ci est bien un lien, puisqu'il s'agit
+ d'une plateforme en ligne
+
+
+
+03 turbocerveauia.com                                                                                                     © 2026
+TURBO CERVEAU IA   · Lisez-moi — Guide de démarrage                                                 DÉMARRAGE
+
+
+
+
+    ATTENTION
+
+    Le fichier Metaprompt SOCRA V3 est au format .txt (texte brut), pas .pdf — c'est volontaire, pour garantir
+    un copier-coller parfait sans erreur de mise en forme. Les deux vidéos sont de vrais fichiers vidéo à part
+    entière, présents dans le même dossier que le reste du pack — tu n'as besoin de cliquer sur aucun lien
+    externe pour les regarder, seulement à les ouvrir comme n'importe quel fichier téléchargé.
+
+
+
+
+04 turbocerveauia.com                                                                                     © 2026
+TURBO CERVEAU IA    · Lisez-moi — Guide de démarrage                                                DÉMARRAGE
+
+
+
+
+      POURQUOI CETTE COMBINAISON N'EST PAS UN HASARD
+
+ Chacun de ces quatre éléments couvre une étape différente et complémentaire d'un vrai cycle
+ d'apprentissage — pas une simple pile de bonus assemblés au hasard pour gonfler la valeur perçue. Voici la
+ logique exacte.
+
+ 1 · COMPRENDRE
+ Avant de pratiquer, il faut un contenu clair.
+ Le Bonus 1 (NotebookLM) transforme un cours dense ou un long document en résumé digeste, en podcast,
+ ou en quiz — la matière première devient exploitable.
+
+ 2 · PRATIQUER
+ Le cœur du système, celui qui change vraiment ta façon d'apprendre.
+ SOCRA (Livre 1 + Métaprompt) prend le relais : il ne te donne jamais la réponse, il te pose les questions qui
+ te la font trouver toi-même. C'est ici que la vraie mémorisation se construit.
+
+ 3 · ANCRER
+ Comprendre une fois ne suffit pas — il faut fixer dans la durée.
+ Le Bonus 2 (Flashcards IA) prend ce que tu viens de comprendre avec SOCRA et le transforme en cartes de
+ révision espacée, pour que ça reste gravé des semaines plus tard.
+
+ 4 · PRATIQUER EN GROUPE
+ Apprendre seul a une limite : l'absence d'échange.
+ Le Bonus 3 (Immersavoir) simule une salle de classe complète — un professeur et des camarades IA —
+ pour retrouver l'émulation d'un vrai groupe de travail, même à minuit, même seul.
+
+
+    PRINCIPE
+
+    Retire n'importe lequel de ces quatre éléments, et le cycle se casse quelque part : sans le Bonus 1, tu
+    arrives avec une matière brute mal digérée. Sans SOCRA, tu n'as que des outils sans méthode. Sans le
+    Bonus 2, tu oublies ce que tu viens de comprendre. Sans Immersavoir, tu restes seul face à l'écran. Le
+    pack fonctionne comme un système, pas comme quatre produits juxtaposés.
+
+
+
+
+05 turbocerveauia.com                                                                                     © 2026
+TURBO CERVEAU IA   · Lisez-moi — Guide de démarrage                                                     DÉMARRAGE
+
+
+
+
+     DANS QUEL ORDRE TOUT UTILISER
+
+
+ 01           Regarde d'abord la vidéo d'installation
+              C'est un vrai fichier vidéo inclus dans ton pack, pas un lien à cliquer. En 2 minutes, tu verras
+              exactement comment copier le Métaprompt SOCRA V3 et l'activer dans ton IA préférée — c'est plus
+
+
+
+ 02           Lis le Livre 1 (au moins les 3 premiers chapitres)
+              Tu comprendras qui est SOCRA, pourquoi il ne te donnera jamais la réponse directement, et comment
+              lui parler naturellement — pas besoin de tout lire d'un coup, mais ces bases changent la qualité de tes
+
+
+
+ 03           Active le Métaprompt et lance ta première session
+              Choisis un sujet simple pour commencer, dis simplement à SOCRA ce que tu veux faire — il choisira
+
+
+
+ 04           Ouvre le Bonus 1 quand tu as un document dense
+              Un cours long, un PDF de 40 pages, une vidéo de cours — NotebookLM le rend digeste avant de le
+
+
+
+ 05           Ouvre le Bonus 2 après une bonne session SOCRA
+              Transforme ce que tu viens de comprendre en flashcards pour que ça reste gravé sur la durée.
+
+
+
+ 06           Essaie Immersavoir dès que tu veux varier
+              Une salle de classe complète t'attend, avec professeur et camarades IA — utile quand la session en
+
+
+
+
+06 turbocerveauia.com                                                                                         © 2026
+TURBO CERVEAU IA      · Lisez-moi — Guide de démarrage                                                                  DÉMARRAGE
+
+
+
+
+      LA VIDÉO D'INSTALLATION — 2 MINUTES
+
+ Avant même d'ouvrir le Livre 1 en détail, regarde la vidéo d'installation. Ce n'est pas un lien vers un site
+ externe : c'est un vrai fichier vidéo, livré directement avec le reste de ton pack, dans le même dossier
+ que le Livre 1 et le Métaprompt. Ouvre-le comme n'importe quel fichier téléchargé sur ton téléphone ou ton
+ ordinateur.
+
+ Elle te montre, à l'écran, exactement comment ouvrir le fichier Métaprompt SOCRA V3, le copier, et le coller
+ dans ChatGPT, Claude, Gemini ou toute autre IA — jusqu'au tout premier message d'accueil de SOCRA.
+
+
+    MÉTHODE
+
+    ■ Cherche, dans le dossier de ton pack, le fichier vidéo consacré à l'installation du Métaprompt. Il dure
+    environ 2 minutes et couvre : où trouver le fichier texte, comment le copier sans erreur, dans quelle IA le
+    coller, et à quoi ressemble le tout premier échange avec SOCRA.
+
+
+
+ Si tu ne retrouves pas ce fichier vidéo dans ton dossier, vérifie ton dossier de téléchargements ou contacte le support — il fait
+ partie intégrante des fichiers qui te sont livrés.
+
+
+
+
+07 turbocerveauia.com                                                                                                          © 2026
+TURBO CERVEAU IA      · Lisez-moi — Guide de démarrage                                                                  DÉMARRAGE
+
+
+
+
+      TA SALLE DE CLASSE IMMERSAVOIR
+
+ En plus de SOCRA, ton pack inclut l'accès à Immersavoir — ta salle de classe IA personnelle, avec un
+ professeur qui enseigne et des camarades virtuels qui posent des questions avec toi. C'est le complément
+ idéal quand une session en tête-à-tête avec SOCRA devient monotone, ou quand tu veux retrouver
+ l'émulation d'un vrai groupe de révision.
+
+
+    PRINCIPE
+
+    ■ Voici le lien direct vers la plateforme : https://open.maic.chat/ Garde ce lien à portée de main — c'est
+    celui que tu utiliseras à chaque fois que tu voudras lancer une session Immersavoir.
+
+
+
+
+ Comme pour le Métaprompt, une courte vidéo t'attend pour te montrer concrètement comment fonctionne la
+ plateforme : comment uploader ton cours ou ton sujet, comment le professeur IA démarre la session, et
+ comment interagir avec les camarades virtuels pendant que tu apprends. Cette vidéo est elle aussi un vrai
+ fichier inclus dans ton pack — pas un lien externe — livré dans le même dossier que le reste de tes
+ documents.
+
+
+    MÉTHODE
+
+    ■ Cherche, dans le dossier de ton pack, le fichier vidéo consacré à la présentation d'Immersavoir. Elle te
+    montre, à l'écran : comment ouvrir une session sur https://open.maic.chat/, comment uploader ton cours
+    ou taper ton sujet, et à quoi ressemble une conversation typique avec le professeur et les camarades IA.
+
+
+
+ Si tu ne retrouves pas ce fichier vidéo dans ton dossier, vérifie ton dossier de téléchargements ou contacte le support — il fait
+ partie intégrante des fichiers qui te sont livrés.
+
+
+
+ Si jamais un point reste flou après avoir regardé la vidéo et lu le Livre 1, le canal de support indiqué sur ta
+ page de confirmation d'achat reste ouvert. On préfère répondre à une question simple plutôt que te laisser
+ bloqué sur un détail technique.
+
+
+
+
+ “      Le meilleur enseignant n'est pas celui qui sait le plus. C'est celui
+        qui sait poser la question qui fait penser.
+        — PROVERBE PÉDAGOGIQUE — L'ESPRIT DE TOUT CE PACK
+
+
+
+
+                                                                                            — L'équipe Turbo Cerveau IA
+
+
+
+
+08 turbocerveauia.com                                                                                                          © 2026
+

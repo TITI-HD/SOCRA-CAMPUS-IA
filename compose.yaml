@@ -1,0 +1,164 @@
+name: socra-sigec-local
+services:
+  db:
+    image: pgvector/pgvector:pg17
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-socra}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Change POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: ${POSTGRES_DB:-socra}
+      OPENMAIC_DB_USER: ${OPENMAIC_DB_USER:-openmaic}
+      OPENMAIC_DB_PASSWORD: ${OPENMAIC_DB_PASSWORD:?Change OPENMAIC_DB_PASSWORD in .env}
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./database/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-socra} -d ${POSTGRES_DB:-socra}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  ollama:
+    image: ollama/ollama:latest
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 15s
+
+  ollama-init:
+    profiles: ["models"]
+    image: ollama/ollama:latest
+    depends_on:
+      ollama:
+        condition: service_healthy
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - >-
+        ollama pull "$${OLLAMA_EMBEDDING_MODEL:-nomic-embed-text}" &&
+        ollama pull "$${OLLAMA_CHAT_MODEL:-qwen3:8b}"
+    environment:
+      OLLAMA_HOST: http://ollama:11434
+      OLLAMA_EMBEDDING_MODEL: ${OLLAMA_EMBEDDING_MODEL:-nomic-embed-text}
+      OLLAMA_CHAT_MODEL: ${OLLAMA_CHAT_MODEL:-qwen3:8b}
+    restart: "no"
+
+  backend:
+    build: ./backend
+    restart: unless-stopped
+    environment:
+      ENVIRONMENT: ${ENVIRONMENT:-development}
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-socra}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-socra}
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:?Change JWT_SECRET_KEY in .env}
+      BOOTSTRAP_ADMIN_EMAIL: ${BOOTSTRAP_ADMIN_EMAIL:-admin@socra.local}
+      BOOTSTRAP_ADMIN_PASSWORD: ${BOOTSTRAP_ADMIN_PASSWORD:?Change BOOTSTRAP_ADMIN_PASSWORD in .env}
+      BOOTSTRAP_ADMIN_NAME: ${BOOTSTRAP_ADMIN_NAME:-Administrateur SOCRA}
+      AI_MODE: ${AI_MODE:-local}
+      AI_PROVIDER: ${AI_PROVIDER:-ollama}
+      CHAT_PROVIDER: ${CHAT_PROVIDER:-ollama}
+      EMBEDDING_PROVIDER: ${EMBEDDING_PROVIDER:-ollama}
+      AI_CLOUD_FALLBACK: ${AI_CLOUD_FALLBACK:-false}
+      OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-http://ollama:11434}
+      OLLAMA_CHAT_MODEL: ${OLLAMA_CHAT_MODEL:-qwen3:8b}
+      OLLAMA_EMBEDDING_MODEL: ${OLLAMA_EMBEDDING_MODEL:-nomic-embed-text}
+      EMBEDDING_DIMENSIONS: ${EMBEDDING_DIMENSIONS:-768}
+      EMBEDDING_BATCH_SIZE: ${EMBEDDING_BATCH_SIZE:-32}
+      CHAT_HISTORY_LIMIT: ${CHAT_HISTORY_LIMIT:-12}
+      UPLOAD_DIR: ${UPLOAD_DIR:-/app/data/uploads}
+      MAX_UPLOAD_MB: ${MAX_UPLOAD_MB:-30}
+      LOGIN_RATE_LIMIT: ${LOGIN_RATE_LIMIT:-10}
+      LOGIN_RATE_WINDOW_SECONDS: ${LOGIN_RATE_WINDOW_SECONDS:-900}
+      TRUST_PROXY_HEADERS: "true"
+      RETURN_BEARER_TOKEN: "false"
+      CLASS_ADAPTATION_MIN_LEARNERS: ${CLASS_ADAPTATION_MIN_LEARNERS:-3}
+      CLASS_TOPIC_WEAK_THRESHOLD: ${CLASS_TOPIC_WEAK_THRESHOLD:-60}
+      DOCUMENT_JOB_MAX_ATTEMPTS: ${DOCUMENT_JOB_MAX_ATTEMPTS:-3}
+      DOCUMENT_JOB_POLL_SECONDS: ${DOCUMENT_JOB_POLL_SECONDS:-2}
+      RAG_TOP_K: ${RAG_TOP_K:-5}
+      BBB_ENCRYPTION_KEY: ${BBB_ENCRYPTION_KEY:-}
+      BBB_BASE_URL: ${BBB_BASE_URL:-}
+      BBB_SHARED_SECRET: ${BBB_SHARED_SECRET:-}
+      OPENMAIC_URL: ${OPENMAIC_URL:-http://openmaic:3000}
+      CORS_ORIGINS: http://localhost:8080,http://127.0.0.1:8080
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - app_uploads:/app/data/uploads
+    depends_on:
+      db:
+        condition: service_healthy
+      ollama:
+        condition: service_healthy
+
+  document-worker:
+    build: ./backend
+    command: ["python", "-m", "app.workers.document_worker"]
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-socra}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-socra}
+      AI_MODE: ${AI_MODE:-local}
+      AI_PROVIDER: ${AI_PROVIDER:-ollama}
+      CHAT_PROVIDER: ${CHAT_PROVIDER:-ollama}
+      EMBEDDING_PROVIDER: ${EMBEDDING_PROVIDER:-ollama}
+      AI_CLOUD_FALLBACK: ${AI_CLOUD_FALLBACK:-false}
+      OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-http://ollama:11434}
+      OLLAMA_EMBEDDING_MODEL: ${OLLAMA_EMBEDDING_MODEL:-nomic-embed-text}
+      EMBEDDING_DIMENSIONS: ${EMBEDDING_DIMENSIONS:-768}
+      EMBEDDING_BATCH_SIZE: ${EMBEDDING_BATCH_SIZE:-32}
+      UPLOAD_DIR: ${UPLOAD_DIR:-/app/data/uploads}
+      MAX_UPLOAD_MB: ${MAX_UPLOAD_MB:-30}
+      DOCUMENT_JOB_MAX_ATTEMPTS: ${DOCUMENT_JOB_MAX_ATTEMPTS:-3}
+      DOCUMENT_JOB_POLL_SECONDS: ${DOCUMENT_JOB_POLL_SECONDS:-2}
+    volumes:
+      - app_uploads:/app/data/uploads
+    depends_on:
+      db:
+        condition: service_healthy
+      ollama:
+        condition: service_healthy
+
+  frontend:
+    build: ./frontend
+    restart: unless-stopped
+    ports:
+      - "${BIND_ADDRESS:-127.0.0.1}:8080:80"
+    depends_on:
+      - backend
+
+  openmaic:
+    profiles: ["openmaic"]
+    build: ./vendor/OpenMAIC
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgresql://${OPENMAIC_DB_USER:-openmaic}:${OPENMAIC_DB_PASSWORD}@db:5432/openmaic
+      OPENMAIC_CONFIG: /app/openmaic.yml
+      ALLOW_LOCAL_NETWORKS: "true"
+      OPENMAIC_SECRET_KEY: ${OPENMAIC_SECRET_KEY:?Change OPENMAIC_SECRET_KEY in .env}
+      ACCESS_CODE: ${ACCESS_CODE:?Change ACCESS_CODE in .env}
+      OWNER_SINGLE_USER: "false"
+      PERSISTENCE_SHARED_OWNER_ID: ${PERSISTENCE_SHARED_OWNER_ID:-socra-sigec-team}
+      COOKIE_SECURE: "0"
+    ports:
+      - "${BIND_ADDRESS:-127.0.0.1}:3000:3000"
+    volumes:
+      - ./openmaic.yml:/app/openmaic.yml:ro
+      - openmaic_data:/app/data
+    depends_on:
+      db:
+        condition: service_healthy
+      ollama:
+        condition: service_started
+
+volumes:
+  postgres_data:
+  ollama_data:
+  app_uploads:
+  openmaic_data:

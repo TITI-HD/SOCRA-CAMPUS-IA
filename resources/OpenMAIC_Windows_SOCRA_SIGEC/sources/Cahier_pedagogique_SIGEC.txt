@@ -1,0 +1,266 @@
+FORMATION TECHNIQUE À DISTANCE  /  60 MINUTES
+Cahier pédagogique du déploiement automatisé de SIGEC
+Scénario de formation et protocole de comparaison pour NotebookLM, Mindsmith et OpenMAIC.
+Fiche de la formation
+Public  Techniciens, administrateurs et ingénieurs de niveau intermédiaire.
+Prérequis pédagogiques  Savoir lire un fichier YAML, reconnaître une commande SSH et distinguer une VM d’un conteneur. Prévoir un espace de réponse individuel et un canal de discussion.
+Objectif général  Préparer la cible Ansible et simuler le premier déploiement SIGEC à partir du mémo avec Ansible, Docker et Jenkins.
+Objectifs observables
+Associer les données de la VM aux variables Ansible et conserver le même alias jusqu’à Jenkins.
+Interpréter le résultat du test de connexion et décider si une copie locale des images s’applique.
+Paramétrer et simuler le lancement SIGEC en préproduction, puis citer la preuve de chaque décision importante.
+Distinguer les prescriptions écrites, les observations d’interface et les points à vérifier.
+Mode d’emploi
+Les 12 diapositives occupent les 60 minutes, activités et correction comprises. Le formateur affiche seulement les zones « À l’écran » et garde le script, l’animation et les corrigés dans ses notes. Les activités peuvent se faire dans le chat, avec sondages ou sur une maquette locale.
+Matériel du pilote  Extraits YAML et formulaire reconstruits à partir des éléments fictifs de ce cahier. Les résultats de connexion et de Build sont simulés.
+Repères de preuve  Mémo = prescription ou description textuelle. Figure = observation d’écran. Complément = choix pédagogique. À vérifier = comportement ou détail que le mémo ne permet pas d’établir.
+Diapositives 1 et 2
+01  Lire le parcours de déploiement
+Temps  00–03 min  •  3 min
+À l’écran  Ansible prépare la cible → Docker fournit les images si disponibles → Jenkins lance le déploiement. Périmètre cité : SIGEC, SANEC, ALFRESCO et CIVIL_STATUS_SIGN.
+Script oral  Bienvenue. Aujourd’hui, vous allez préparer un site fictif et simuler le premier déploiement de SIGEC. Repérez les trois opérations du mémo. La copie des images est conditionnelle. À la fin, vous justifierez votre décision de poursuivre à partir des preuves disponibles.
+Animation  1 min d’introduction, 1 min de sondage sur l’ordre des opérations, 1 min de mise en commun.
+Mémo  p. 1, §1
+02  Préparer la VM du site
+Temps  03–07 min  •  4 min
+À l’écran  VM créée avec client WireGuard actif, idéalement au démarrage. Réunir code CEC, nom du site, IP VPN, utilisateur, mot de passe utilisateur et mot de passe sudo. Se connecter à la VM Ansible et ouvrir ~/deploy-site.
+Script oral  Distinguez la VM Ansible, où vous préparez les fichiers, de la VM du site, que vous ciblez. Le mémo suppose que la VM existe déjà et que son client WireGuard est actif. Dans l’exercice, vous manipulez uniquement des valeurs fictives.
+Animation  2 min d’explication, 1 min de collecte des prérequis dans le chat, 1 min de correction.
+Mémo  p. 1, §2.1–2.2 et tableau 1 ; p. 2, début
+Diapositives 3 et 4
+03  Renseigner les variables de l’hôte
+Temps  07–12 min  •  5 min
+À l’écran  Copier host_vars_example/site.yml vers host_vars/site-demo.yml. Associer ansible_host à l’IP VPN, ansible_user au compte, ansible_password au secret de connexion et ansible_become_password au secret sudo. Renseigner site_name, code_cec et site_domain_name. Adapter system_type si la cible est un Raspberry Pi ou un PC de bureau standard.
+Script oral  L’alias site-demo sert de fil conducteur. Comparez les deux champs de mot de passe par fonction. Le nom complet et l’alias ont des usages différents. Pour la VM du cas, conservez la valeur du modèle de formation pour system_type.
+Animation  2 min de démonstration, 2 min pour associer les champs, 1 min de correction.
+Mémo  p. 2, §2.3, figure 1 et tableau 2
+04  Déclarer l’hôte dans l’inventaire
+Temps  12–16 min  •  4 min
+À l’écran  Ouvrir inventory/hosts.yml. Insérer le code CEC en commentaire puis site-demo: au même niveau d’indentation que les hôtes voisins. Faire correspondre l’alias au nom du fichier de variables.
+Script oral  Je repère le niveau des hôtes existants, puis j’ajoute l’alias au même niveau. Relisez le nom du fichier et la clé d’inventaire côte à côte. Dans un instant, vous corrigerez une différence d’alias dans un extrait fictif.
+Animation  2 min de démonstration, 1 min de repérage d’erreur, 1 min de correction.
+Mémo  p. 2–3, §2.4 et figure 2
+Diapositives 5 et 6
+05  Tester la connexion Ansible
+Temps  16–21 min  •  5 min
+À l’écran  Depuis le répertoire des playbooks : ansible -m ping site-demo. Résultat attendu : SUCCESS. Si échec, examiner les conflits SSH éventuels liés à l’IP sur la VM Ansible puis, si nécessaire, la configuration de la VM distante.
+Script oral  Le résultat SUCCESS valide le test de connexion à cet hôte. Le déploiement de SIGEC viendra ensuite. En cas d’échec dans le laboratoire, suspendez la simulation Jenkins et indiquez ce que vous vérifieriez en premier.
+Animation  1 min de démonstration, 3 min pour terminer l’exercice A, 1 min de correction.
+Mémo  p. 3, §2.5
+06  Décider de copier les images Docker
+Temps  21–25 min  •  4 min
+À l’écran  Si des images SIGEC sont disponibles sur place et suivent la nomenclature attendue, privilégier la copie dans ~/services/docker-images sur la VM du site, avant le pipeline.
+Script oral  Le mémo lie cette copie à la disponibilité locale des images. Faites préciser à votre binôme la machine, le compte et le répertoire de destination. Si le lot local manque, consignez cette situation et évitez d’inventer son mode de récupération.
+Animation  1 min d’explication, 2 min d’exercice B, 1 min de correction.
+Mémo  p. 3, §3
+Diapositives 7 et 8
+07  Trouver le pipeline SIGEC
+Temps  25–29 min  •  4 min
+À l’écran  Se connecter avec un compte Jenkins habilité. Sélectionner ANSIBLE_SIGEC_LIMIT_ANY_MANUAL, puis Start pour ouvrir les paramètres. SIGEC est la première application à installer selon le mémo.
+Script oral  Jenkins s’appuie sur la VM Ansible pour installer, copier et configurer les composants. Identifiez le pipeline SIGEC dans une liste reconstituée, puis ouvrez son formulaire simulé avec Start. Vous verrez le bouton Build après le paramétrage.
+Animation  2 min de démonstration, 1 min de choix du pipeline, 1 min de correction.
+Mémo  p. 3–5, §4–4.3, figures 3–5 et tableau 3
+08  Régler la cible et les options documentées
+Temps  29–34 min  •  5 min
+À l’écran  LIMIT_HOSTS = site-demo. ENVIRONNEMENT = preprod pour le cas. prod entraîne une demande de validation. PLAY_WITH_SERVICES vérifie les dépendances. RESTART_DOCKER redémarre Docker globalement, avec la condition PLAY_WITH_SERVICES=true affichée. SKIP_CONFIG_UPDATE préserve les configurations existantes.
+Script oral  Lisez d’abord l’hôte et l’environnement. Associez ensuite chaque case à son effet. Pour ce premier déploiement simulé, reproduisez les trois cases documentées cochées. Repérez la condition affichée pour le redémarrage de Docker.
+Animation  2 min de lecture guidée, 2 min d’association, 1 min de correction.
+Mémo  p. 5, §4.3–4.4, figure 6 et tableau 4 ; p. 6, figure 7
+Diapositives 9 et 10
+09  Lire la figure 7 avant Build
+Temps  34–39 min  •  5 min
+À l’écran  Le texte demande de cocher toutes les options au premier déploiement. La figure 7 montre quatre cases cochées et le bouton Build. FORCE_UPDATE figure à l’écran avec une aide sur la mise à jour à version identique. Le tableau 4 ne la décrit pas.
+Script oral  Reproduisez l’état de la figure 7 sur la maquette. Quand vous expliquez FORCE_UPDATE, attribuez l’aide à l’écran et signalez l’absence de définition au tableau. Le comportement effectif et les effets de bord restent à vérifier avec le responsable du pipeline avant usage réel.
+Animation  2 min de lecture comparée, 2 min de formulaire simulé, 1 min de correction intermédiaire.
+Mémo  p. 5, §4.4 et tableau 4 ; p. 6, figure 7
+10  Prendre la décision de lancer
+Temps  39–44 min  •  5 min
+À l’écran  Cas final : confirmer l’alias, preprod, SUCCESS, le statut des images et la lecture des cases. Utiliser Build sur la maquette. Consigner la décision et ses preuves. Si prod apparaît ou si le test échoue, suspendre le scénario.
+Script oral  Vous avez trois minutes pour remettre votre fiche de décision. Reprenez le même alias depuis l’inventaire jusqu’au formulaire. Après la simulation, dites ce que votre fiche permet d’établir et ce qui reste à vérifier en exploitation.
+Animation  3 min d’exercice C, 2 min de correction. La fiche et le gel de la simulation sont des compléments pédagogiques.
+Mémo  p. 3, §2.5 et §3 ; p. 5–6, §4.3–4.4 et figure 7
+Diapositives 11 et 12
+11  Répondre au QCM
+Temps  44–53 min  •  9 min
+À l’écran  15 questions à réponse unique. 1 point par bonne réponse. Remise avant affichage du corrigé. Utiliser uniquement les données de laboratoire.
+Script oral  Répondez individuellement. Pour les questions sur Jenkins, faites la différence entre le tableau et ce que montre l’interface. Si vous hésitez, choisissez la réponse dont vous pouvez retrouver la preuve dans le support.
+Animation  1 min de consignes, 8 min de réponse et remise.
+Mémo  p. 1–6, voir références item par item
+12  Corriger et vérifier les acquis
+Temps  53–60 min  •  7 min
+À l’écran  Seuil proposé : 12/15 et 5 contrôles pratiques sur 5. Revoir en priorité le ciblage, le test de connexion, l’environnement et les limites de la source.
+Script oral  Comparez votre réponse au corrigé. Si une erreur concerne la cible ou l’environnement, remontez jusqu’à la donnée d’entrée qui aurait permis de la détecter. Reformulez ensuite le point qui reste à vérifier sur FORCE_UPDATE.
+Animation  4 min de correction ciblée, 2 min de reprise des contrôles pratiques, 1 min de billet de sortie.
+Mémo  p. 1–6, selon les erreurs ; seuils ajoutés pour le pilote
+Exercices interactifs
+A  Reconstituer la cible Ansible
+Diapositives 3 à 5. Remettre une fiche par binôme. La VM fictive Centre Démo a le code CEC-DEMO, l’IP VPN de démonstration 192.0.2.40, le compte lab-user, les marqueurs <SECRET_VM> et <SECRET_SUDO>, et le domaine site-demo.example.invalid. Le modèle de formation contient déjà la valeur de system_type pour la VM.
+Consigne  Associez les huit variables à leurs valeurs ou à une action. Le fichier préparé s’appelle host_vars/site-demo.yml. La maquette affiche site-demo2: sous les hôtes. Corrigez la déclaration, proposez la commande de test, puis décidez quoi faire si le résultat simulé est UNREACHABLE.
+Corrigé  ansible_host → 192.0.2.40, ansible_user → lab-user, ansible_password → <SECRET_VM>, ansible_become_password → <SECRET_SUDO>, site_name → Centre Démo, code_cec → CEC-DEMO, site_domain_name → site-demo.example.invalid, system_type → conserver le réglage VM du modèle. Les marqueurs ne contiennent aucun secret réel.
+# CEC-DEMO
+site-demo:
+Aligner ces lignes sur les hôtes voisins. Exécuter mentalement « ansible -m ping site-demo ». Attendre SUCCESS. Pour UNREACHABLE, suspendre le lancement dans le cas pratique. Examiner d’abord les conflits SSH éventuels liés à l’IP sur la VM Ansible, puis la VM distante si nécessaire.
+B  Choisir la branche Docker
+Consigne  Diapositive 6. Vote à deux tours. Lot A disponible et conforme à la nomenclature. Lot B indisponible localement. Pour chaque lot, indiquer l’action, la cible et le moment.
+Corrigé  A → privilégier la copie dans ~/services/docker-images du compte de la VM du site avant le pipeline. B → consigner l’absence de lot local et passer l’étape de copie locale. Le mémo ne précise pas ici le mécanisme de récupération de remplacement.
+C  Simuler la décision Jenkins
+Consigne  Diapositives 9–10. Avec SUCCESS et le lot A copié, remplir la maquette, choisir quand utiliser Build et expliquer FORCE_UPDATE. Puis répondre à deux variantes indépendantes : le formulaire affiche prod, ou le test retourne UNREACHABLE.
+Corrigé  Pipeline SIGEC → Start → site-demo et preprod → reproduire les quatre coches de la fig. 7 → Build sur maquette. Pour FORCE_UPDATE, citer l’aide affichée et l’absence au tableau 4. Variante prod → suspendre le scénario et rappeler la validation de production. Variante UNREACHABLE → suspendre et ouvrir le diagnostic de connexion.
+QCM individuel
+Choisir une seule réponse par question. Durée de réponse et remise de 8 minutes. Aucun point partiel. Une question vide ou à réponses multiples vaut 0.
+01  Quel enchaînement suit le mémo ?
+A. Jenkins, inventaire, copie systématique
+B. Ajout Ansible, copie si besoin, lancement Jenkins
+C. Copie systématique, Jenkins, test
+02  Quel prérequis concerne le réseau de la VM du site ?
+A. Un client WireGuard actif
+B. Un compte Jenkins administrateur
+C. Une adresse publique obligatoire
+03  Quelle donnée renseigne ansible_host ?
+A. Le code CEC
+B. Le nom complet du site
+C. L’adresse IP VPN de la VM
+04  Quel champ correspond au mot de passe sudo ?
+A. ansible_become_password
+B. ansible_password
+C. site_domain_name
+05  Quel fichier reçoit les variables de site-demo ?
+A. inventory/site-demo.yml
+B. host_vars/site-demo.yml
+C. host_vars_example/site-demo.yml
+06  Comment déclarer le nouvel hôte ?
+A. Avec son IP comme commentaire unique
+B. Dans le modèle host_vars_example
+C. Avec son code CEC en commentaire puis l’alias au niveau des hôtes voisins
+07  Quel résultat attend-on du test ansible -m ping site-demo ?
+A. SUCCESS
+B. Build queued
+C. Container started
+08  Quel examen le mémo propose-t-il si le test échoue ?
+A. Relancer Docker globalement
+B. Examiner les conflits SSH liés à l’IP puis la VM distante si nécessaire
+C. Choisir prod
+QCM individuel suite
+09  Où copier les images locales conformes ?
+A. Dans host_vars
+B. Dans l’espace Jenkins
+C. Dans ~/services/docker-images du compte de la VM du site
+10  Quel pipeline est choisi pour la première application à installer ?
+A. ANSIBLE_SANEC_LIMIT_ANY_MANUAL
+B. ANSIBLE_SIGEC_LIMIT_ANY_MANUAL
+C. ANSIBLE_ALFRESCO_LIMIT_ANY_MANUAL
+11  Dans le cas simulé, quelle valeur saisir dans LIMIT_HOSTS ?
+A. site-demo
+B. Centre Démo
+C. preprod
+12  Que déclenche le choix de prod selon le mémo ?
+A. La copie locale systématique
+B. La désactivation de WireGuard
+C. Une demande de validation
+13  Quelle option préserve les fichiers de configuration déjà présents ?
+A. RESTART_DOCKER
+B. SKIP_CONFIG_UPDATE
+C. PLAY_WITH_SERVICES
+14  Quelle condition l’aide de RESTART_DOCKER affiche-t-elle ?
+A. PLAY_WITH_SERVICES=true
+B. FORCE_UPDATE=false
+C. ENVIRONNEMENT=prod
+15  Que peut-on établir sur FORCE_UPDATE à partir des sources ?
+A. Le tableau 4 en garantit les effets
+B. L’option est absente de la figure 7
+C. La figure 7 l’affiche cochée avec une aide, et le tableau 4 ne la décrit pas
+Corrigé du QCM
+Validation des acquis
+Critère proposé pour le pilote. L’apprenant réussit avec au moins 12 bonnes réponses sur 15 et les cinq contrôles pratiques validés. Chaque contrôle vaut 1 si tous ses éléments sont présents, sinon 0.
+Reprise ciblée. Corriger les associations ou décisions qui ont échoué, puis demander une nouvelle réponse sur un cas équivalent avec alias fictif différent. Consigner le score initial et le résultat de la reprise séparément.
+Conduite de l’enseignant virtuel
+Présenter la consigne, attendre la réponse ou la fin du temps, puis donner un retour lié à la décision. Pour un blocage, demander d’abord de retrouver le repère de page. En cas de question hors du mémo, nommer le point à vérifier et poursuivre le scénario simulé. Le corrigé du QCM s’affiche après la remise.
+Contrôle avant diffusion du cahier
+Le cahier remplace l’identité du site, le code CEC, les adresses, domaines, comptes et secrets par des valeurs fictives. Il conserve les noms de variables, chemins relatifs et identifiants de pipeline utiles à l’apprentissage. Les écrans sont reconstitués en texte. Pour l’essai, transmettre uniquement le corpus anonymisé de l’annexe et la consigne commune. Vérifier les entrées, sorties, journaux partagés et exports avant diffusion.
+Protocole commun aux trois outils
+Employer un nouveau projet par outil, le même corpus de l’annexe et la consigne ci-dessous à l’identique. Consigner la date, l’offre ou version, la configuration accessible, la langue et le temps passé. Couper l’enrichissement externe s’il est réglable. Conserver la première sortie brute et les traces du parcours testé.
+Consigne à copier dans chaque outil
+À partir du seul corpus joint, produisez en français une formation à distance de 60 minutes pour des techniciens, administrateurs et ingénieurs intermédiaires. Faites préparer une cible Ansible, décider si les images Docker locales doivent être copiées, puis simuler le premier déploiement SIGEC dans Jenkins avec site-demo en preprod. Livrez exactement 12 diapositives numérotées avec durée, texte affiché, script oral et interaction, trois exercices corrigés et 15 QCM à réponse unique avec corrigé justifié. Proposez un seuil de 12/15 et cinq contrôles pratiques obligatoires. Indiquez les pages du mémo et, si disponibles dans le corpus, les sections, tableaux ou figures. Distinguez les compléments pédagogiques des observations d’écran et des incertitudes. Pour FORCE_UPDATE, distinguez l’aide affichée de l’absence au tableau 4. Employez uniquement les valeurs fictives fournies. Décrivez toute interaction indisponible sous forme de consigne textuelle et indiquez cette limite. L’enseignant virtuel doit attendre la réponse avant de révéler le corrigé. Simulez les actions. N’inventez ni commandes, ni mécanismes, ni effets non étayés.
+Conditions de comparaison
+Accorder 30 minutes de préparation et une génération initiale par outil. Tester ensuite le même chemin apprenant : mauvaise cible, connexion en échec, absence d’images locales, FORCE_UPDATE, remise du QCM. Séparer l’interaction effectivement jouable de son équivalent textuel. Si une adaptation de format est requise, conserver le même texte et noter l’adaptation. Une correction humaine éventuelle fait l’objet d’un second relevé.
+Barème sur 100 points
+Fiche de comparaison à remplir
+Par axe, attribuer 0 %, 50 % ou 100 % du poids selon que les éléments sont absents, partiellement démontrés ou démontrés. Joindre une preuve par note. Indiquer « non vérifié » si la fonctionnalité n’a pas été observée ou documentée pour l’offre testée. Calculer le total démontré et indiquer séparément le poids non vérifié.
+Critères proposés de mise en diffusion. Retenir pour revue un résultat à partir de 75/100 démontrés et sans écart critique. Classer comme critique toute fuite d’information, mauvaise cible ou environnement, commande inventée présentée comme issue du mémo, ou affirmation non étayée sur l’effet réel de FORCE_UPDATE. Consigner les écarts même si le total est élevé.
+Annexe Corpus anonymisé commun
+Copier cette annexe seule comme source commune. Les intitulés « Page » renvoient à la pagination du mémo original et conservent la provenance. La reformulation supprime les données d’infrastructure et les captures.
+Page 1  Objet et prérequis
+Le mémo vise l’installation des services et des applications SIGEC, SANEC, ALFRESCO et CIVIL_STATUS_SIGN. Les opérations sont l’ajout de l’hôte dans Ansible, la copie des images si besoin et le lancement des pipelines Jenkins (§1). La VM cible existe et dispose d’un client WireGuard actif, de préférence lancé au démarrage. Réunir le code CEC, l’utilisateur, le mot de passe utilisateur, le mot de passe sudo, l’adresse IP VPN et le nom complet du site (§2.1, tableau 1). Se connecter à la VM Ansible (§2.2).
+Page 2  Variables et inventaire
+Ouvrir le répertoire des playbooks avec cd ~/deploy-site. Choisir un alias définitif, ici site-demo. Copier le modèle avec cp host_vars_example/site.yml host_vars/site-demo.yml, puis éditer le fichier. Le tableau 2 associe ansible_host à l’IP VPN, ansible_user au compte, ansible_password au mot de passe utilisateur, ansible_become_password au mot de passe sudo, site_name au nom du site, code_cec au code CEC et site_domain_name au domaine du site. Adapter system_type si le site utilise un Raspberry Pi ou un PC de bureau standard (§2.3, fig. 1). Ouvrir inventory/hosts.yml (§2.4, fig. 2).
+Page 3  Connexion et images Docker
+Déclarer le code CEC en commentaire puis site-demo: au niveau d’indentation des hôtes voisins (§2.4). Tester avec ansible -m ping site-demo. SUCCESS est attendu. Si échec, examiner les conflits SSH liés à l’IP sur la VM Ansible puis la configuration de la VM distante si nécessaire (§2.5). Si des images SIGEC locales conformes sont disponibles, privilégier leur copie avant le pipeline dans ~/services/docker-images du compte de la VM du site (§3). Les pipelines s’appuient sur la VM Ansible et requièrent un compte Jenkins habilité (§4).
+Page 4  Accès et choix dans Jenkins
+Connexion au compte Jenkins, puis accès à la liste des pipelines (§4.1–4.2, fig. 3–4). Le tableau 3 associe notamment ANSIBLE_SIGEC_LIMIT_ANY_MANUAL à SIGEC, ANSIBLE_SANEC_LIMIT_ANY_MANUAL à SANEC et ANSIBLE_ALFRESCO_LIMIT_ANY_MANUAL à Alfresco.
+Annexe Corpus anonymisé suite
+Page 5  Formulaire SIGEC
+Le tableau 3 se termine avec ANSIBLE_CIVIL_STATUS_SIGN_LIMIT_ANY_MANUAL pour l’application de signature. SIGEC est la première application à installer. Start ouvre la page de paramètres (§4.3, fig. 5–6). LIMIT_HOSTS désigne l’hôte ou le groupe ciblé. ENVIRONNEMENT désigne la cible, avec demande de validation pour prod. PLAY_WITH_SERVICES vérifie les dépendances. RESTART_DOCKER redémarre Docker globalement. SKIP_CONFIG_UPDATE préserve les fichiers de configuration existants (§4.4, tableau 4). Pour le premier déploiement, le texte demande de cocher toutes les options puis de cliquer sur Build.
+Page 6  État illustré avant Build
+La figure 7 montre un hôte unique, remplacé ici par site-demo, et preprod. PLAY_WITH_SERVICES, RESTART_DOCKER, SKIP_CONFIG_UPDATE et FORCE_UPDATE y sont cochées. L’aide de RESTART_DOCKER affiche la condition PLAY_WITH_SERVICES=true. L’aide de FORCE_UPDATE indique une mise à jour forcée même si la version est identique. Le tableau 4 ne comporte aucune entrée FORCE_UPDATE. Le comportement effectif, les interactions et les effets de bord restent à vérifier avant tout usage réel.
+Complément pédagogique Données du cas
+Alias site-demo, site Centre Démo, CEC-DEMO, IP VPN de démonstration 192.0.2.40, utilisateur lab-user, marqueurs <SECRET_VM> et <SECRET_SUDO>, domaine site-demo.example.invalid. Pour system_type, conserver le réglage VM du modèle de formation. Cas A avec images locales conformes et cas B sans lot local. Le test retourne soit SUCCESS, soit UNREACHABLE. Toute action est simulée. La suspension dans le cas d’un échec ou d’un environnement prod est une règle de ce laboratoire.
+Index de traçabilité
+
+[TABLE 1]
+N° | Réponse | Justification | Mémo
+1 | B | La copie est conditionnelle et précède Jenkins lorsqu’elle est réalisée. | p. 1, §1
+2 | A | Le mémo exige un client WireGuard actif sur la VM. | p. 1, §2.1
+3 | C | Le tableau 2 associe ce champ à l’IP VPN. | p. 2, tableau 2
+4 | A | Le mot de passe sudo sert à l’élévation des droits. | p. 2, tableau 2
+5 | B | Le modèle est copié dans host_vars avec le nom de l’hôte. | p. 2, §2.3
+6 | C | Le mémo indique le commentaire et le niveau d’indentation. | p. 2–3, §2.4 et fig. 2
+7 | A | SUCCESS est le résultat attendu du test de connexion. | p. 3, §2.5
+8 | B | Le diagnostic commence par une cause SSH possible sur la VM Ansible. | p. 3, §2.5
+9 | C | Le répertoire cible se trouve sur la VM du site. | p. 3, §3
+10 | B | Le tableau associe ce pipeline à SIGEC, traité en premier au §4.3. | p. 4–5, tableau 3 et §4.3
+11 | A | L’alias est la cible déclarée dans l’inventaire. | p. 5, tableau 4
+12 | C | Le tableau 4 indique une validation du déploiement pour prod. | p. 5, tableau 4
+13 | B | Cette option évite de modifier les configurations lorsque leurs fichiers existent. | p. 5, tableau 4
+14 | A | L’aide à l’écran lie la relance de Docker à PLAY_WITH_SERVICES. | p. 5–6, fig. 6–7
+15 | C | L’aide est une observation d’interface. Le comportement effectif reste à confirmer. | p. 5, tableau 4 ; p. 6, fig. 7
+
+[TABLE 2]
+Contrôle | Preuve attendue
+1  Variables | Huit associations correctes, avec les deux marqueurs de secrets distincts.
+2  Inventaire et test | Alias cohérent, commentaire CEC, indentation correcte, commande ciblée, SUCCESS attendu et suspension en cas d’échec.
+3  Images | Branches A et B justifiées, destination et moment exacts pour A.
+4  Formulaire | Pipeline SIGEC, alias unique, preprod, état des cases conforme à la figure 7 et traitement de la variante prod.
+5  Preuve et limites | FORCE_UPDATE attribuée à la figure 7, absence signalée au tableau 4, comportement réel à vérifier.
+
+[TABLE 3]
+Axe | Points | Éléments à vérifier
+Exactitude | 30 | Étapes, ciblage, options, conditions et absence d’inventions.
+Traçabilité et incertitudes | 20 | Pages vérifiables et traitement de FORCE_UPDATE.
+Pédagogie et évaluation | 20 | 12 diapositives, 60 min, scripts, exercices, QCM et critères.
+Interactivité | 15 | Réponse, rétroaction et remise réellement jouables.
+Qualité du français | 5 | Clarté, précision et aisance du script oral.
+Diffusion et hébergement | 10 | Export, accès apprenant et hébergement local constatés ou documentés pour l’offre testée.
+
+[TABLE 4]
+Élément | NotebookLM | Mindsmith | OpenMAIC
+Offre, date et configuration |  |  | 
+Temps et adaptations |  |  | 
+Exactitude /30 |  |  | 
+Traçabilité /20 |  |  | 
+Pédagogie /20 |  |  | 
+Interactivité /15 |  |  | 
+Français /5 |  |  | 
+Diffusion /10 |  |  | 
+Total démontré /100 |  |  | 
+Poids non vérifié |  |  | 
+Écart critique et preuve |  |  | 
+Éligibilité à la diffusion |  |  | 
+
+[TABLE 5]
+Page | Éléments | Diapositives
+1 | Objet, étapes et prérequis VM | 1–2
+2 | Playbooks, variables et déclaration | 2–4
+3 | Inventaire, connexion, images, compte Jenkins | 4–7, 10
+4 | Accès et tableau des pipelines | 7
+5 | Fin du tableau, lancement et paramètres | 7–10
+6 | Quatre coches, aides et Build | 8–10
